@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroNet — Inscription</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#2D7A2D; --g2:#4CAF50; --g3:#8BC34A;
+  --g4:#C8E6C9; --g5:#F1F8F1;
+  --white:#FFF; --text:#1A1A1A; --muted:#666;
+  --border:#DDE8DD; --error:#D32F2F;
+  --shadow-lg:0 20px 60px rgba(0,0,0,.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;}
+body{font-family:'Poppins',sans-serif;min-height:100vh;background:var(--g5);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* NAVBAR */
+.navbar{background:#fff;border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.logo{display:flex;align-items:center;gap:.45rem;font-size:1.2rem;font-weight:700;color:var(--g1);text-decoration:none;}
+.logo-ic{width:32px;height:32px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:50% 50% 50% 20%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;}
+.nav-lnk{font-size:.82rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:.3rem;background:none;border:none;font-family:'Poppins',sans-serif;transition:color .2s;}
+.nav-lnk:hover{color:var(--g1);}
+
+/* BG */
+.bg-wrap{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:2.5rem 1rem;position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(20,70,20,.92) 0%,rgba(50,120,50,.82) 55%,rgba(90,155,40,.72) 100%);}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.deco span{position:absolute;opacity:.09;animation:fadeUp 1s ease both;}
+
+/* CARD */
+.card{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:20px;box-shadow:var(--shadow-lg);padding:2.5rem;width:100%;max-width:800px;animation:fadeUp .5s ease both;position:relative;z-index:1;}
+
+/* HEADER */
+.card-head{text-align:center;margin-bottom:2rem;}
+.head-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;box-shadow:0 4px 16px rgba(45,122,45,.3);}
+.card-title{font-size:1.6rem;font-weight:800;color:var(--g1);margin-bottom:.25rem;}
+.card-sub{font-size:.82rem;color:var(--muted);}
+
+/* FORM */
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.mb{margin-bottom:1rem;}
+.fg{display:flex;flex-direction:column;gap:.3rem;}
+.fg label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text);}
+.req::after{content:' *';color:var(--error);}
+.iw{position:relative;}
+.ic{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.85rem;pointer-events:none;opacity:.5;}
+.fg input,.fg select{width:100%;padding:.68rem 1rem .68rem 2.35rem;border:1.5px solid var(--border);border-radius:30px;font-size:.87rem;outline:none;transition:all .2s;background:#fff;color:var(--text);font-family:'Poppins',sans-serif;-webkit-appearance:none;}
+.fg input:focus,.fg select:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(76,175,80,.12);}
+.pw-eye{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:.85rem;color:var(--muted);padding:0;line-height:1;}
+.err-msg{font-size:.7rem;color:var(--error);display:none;margin-top:.12rem;}
+.fg.err input,.fg.err select{border-color:var(--error);}
+.fg.err .err-msg{display:block;}
+
+/* PW FORCE */
+.pw-bars{display:flex;gap:.25rem;align-items:center;margin-top:.3rem;}
+.pw-bar{flex:1;height:3px;border-radius:10px;background:var(--border);transition:background .3s;}
+.pw-lbl{font-size:.63rem;color:var(--muted);white-space:nowrap;}
+
+/* CGU */
+.cgu{display:flex;align-items:flex-start;gap:.55rem;margin-top:.85rem;font-size:.79rem;color:var(--muted);line-height:1.55;cursor:pointer;}
+.cgu input{width:16px;height:16px;accent-color:var(--g1);margin-top:.15rem;flex-shrink:0;cursor:pointer;}
+.cgu a{color:var(--g1);font-weight:600;}
+
+/* BOUTON */
+.btn-main{width:100%;background:var(--g1);color:#fff;border:none;border-radius:30px;padding:.85rem;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .25s;font-family:'Poppins',sans-serif;margin-top:1.25rem;display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 4px 16px rgba(45,122,45,.3);}
+.btn-main:hover{background:#256325;transform:translateY(-1px);}
+.btn-main:disabled{background:#aaa;cursor:not-allowed;transform:none;box-shadow:none;}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+.loading .spinner{display:block;}
+.loading .btn-lbl{display:none;}
+
+/* ALERT */
+.alert{border-radius:10px;padding:.75rem 1rem;font-size:.8rem;margin-bottom:1rem;display:none;align-items:flex-start;gap:.45rem;border:1px solid;}
+.alert.show{display:flex;animation:fadeUp .3s ease;}
+.alert.er{background:#FFEBEE;color:var(--error);border-color:rgba(211,47,47,.2);}
+.alert.ok{background:#E8F5E9;color:var(--g1);border-color:rgba(76,175,80,.2);}
+
+/* LIEN */
+.auth-lnk{text-align:center;font-size:.82rem;color:var(--muted);margin-top:1.25rem;}
+.auth-lnk a{color:var(--g1);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+
+/* TOAST */
+#tw{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;}
+.t{background:var(--g1);color:#fff;border-radius:10px;padding:.72rem 1.1rem;font-size:.8rem;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;align-items:center;gap:.45rem;font-family:'Poppins',sans-serif;animation:fadeUp .3s cubic-bezier(.34,1.56,.64,1);}
+.t.er{background:var(--error);}
+
+@media(max-width:700px){
+  .grid3,.grid2{grid-template-columns:1fr;}
+  .card{padding:1.75rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+<div id="tw"></div>
+
+<nav class="navbar">
+  <a class="logo" href="connexion.php">
+    <div class="logo-ic">🌿</div>AgroNet
+  </a>
+  <a class="nav-lnk" href="connexion.php">← Connexion</a>
+</nav>
+
+<div class="bg-wrap">
+  <!-- Décor -->
+  <div class="deco">
+    <span style="top:5%;left:3%;font-size:4rem;animation-delay:.4s;">🌾</span>
+    <span style="top:14%;left:11%;font-size:2.5rem;animation-delay:.9s;">🌱</span>
+    <span style="top:7%;left:24%;font-size:3rem;animation-delay:.3s;">🚜</span>
+    <span style="top:3%;right:18%;font-size:2.5rem;animation-delay:.7s;">🌿</span>
+    <span style="top:9%;right:7%;font-size:3.5rem;animation-delay:.15s;">🧑‍🌾</span>
+    <span style="top:78%;left:3%;font-size:3rem;animation-delay:.55s;">🌻</span>
+    <span style="top:88%;left:17%;font-size:2rem;animation-delay:1.1s;">🫘</span>
+    <span style="top:82%;right:9%;font-size:2.5rem;animation-delay:.35s;">🍃</span>
+    <span style="top:68%;right:3%;font-size:2rem;animation-delay:.8s;">🐄</span>
+    <span style="top:93%;right:24%;font-size:2rem;animation-delay:.65s;">🌽</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="head-icon">🌱</div>
+      <h1 class="card-title">Inscription</h1>
+      <p class="card-sub">Rejoignez la communauté AgroNet · C'est gratuit</p>
+    </div>
+
+    <div class="alert er" id="al-err"><span>⚠️</span><span id="al-err-msg">Corrigez les erreurs.</span></div>
+    <div class="alert ok" id="al-ok"><span>✅</span><span id="al-ok-msg">Compte créé !</span></div>
+
+    <form id="form-signup" novalidate>
+
+      <!-- Ligne 1 : Nom / Prénom / Email -->
+      <div class="grid3 mb">
+        <div class="fg">
+          <label class="req">Nom</label>
+          <div class="iw"><span class="ic">👤</span>
+            <input type="text" id="nom" name="nom" placeholder="Koné" autocomplete="family-name">
+          </div>
+          <span class="err-msg">Nom requis (min. 2 car.).</span>
+        </div>
+        <div class="fg">
+          <label class="req">Prénom</label>
+          <div class="iw"><span class="ic">👤</span>
+            <input type="text" id="prenom" name="prenom" placeholder="Dramane" autocomplete="given-name">
+          </div>
+          <span class="err-msg">Prénom requis.</span>
+        </div>
+        <div class="fg">
+          <label class="req">Email</label>
+          <div class="iw"><span class="ic">✉️</span>
+            <input type="email" id="email" name="email" placeholder="votre@email.com" autocomplete="email">
+          </div>
+          <span class="err-msg">Email invalide.</span>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Pays / Ville / Acteurs -->
+      <div class="grid3 mb">
+        <div class="fg">
+          <label class="req">Pays</label>
+          <div class="iw"><span class="ic">🌍</span>
+            <input type="text" id="pays" name="pays" placeholder="Gabon" value="Gabon">
+          </div>
+          <span class="err-msg">Pays requis.</span>
+        </div>
+        <div class="fg">
+          <label class="req">Ville</label>
+          <div class="iw"><span class="ic">📍</span>
+            <input type="text" id="ville" name="ville" placeholder="Libreville">
+          </div>
+          <span class="err-msg">Ville requise.</span>
+        </div>
+        <div class="fg">
+          <label class="req">Acteurs</label>
+          <div class="iw">
+            <span class="ic">🏷️</span>
+            <select id="acteur" name="acteur" style="padding-left:2.35rem;">
+              <option value="">Choisir votre rôle</option>
+              <option value="agriculteur">🌾 Agriculteur / Producteur</option>
+              <option value="transformateur">🏭 Transformateur</option>
+              <option value="distributeur">🚚 Distributeur / Grossiste</option>
+              <option value="cooperative">🤝 Coopérative</option>
+              <option value="restaurant">🍽️ Restaurant / Hôtel</option>
+              <option value="particulier">👤 Particulier / Consommateur</option>
+              <option value="autre">📋 Autre</option>
+            </select>
+          </div>
+          <span class="err-msg">Sélectionnez votre rôle.</span>
+        </div>
+      </div>
+
+      <!-- Ligne 3 : Mots de passe -->
+      <div class="grid2 mb">
+        <div class="fg">
+          <label class="req">Créer mot de passe</label>
+          <div class="iw"><span class="ic">🔒</span>
+            <input type="password" id="mot_de_passe" name="mot_de_passe"
+              placeholder="8 caractères minimum"
+              autocomplete="new-password"
+              oninput="pwForce(this.value)">
+            <button type="button" class="pw-eye" onclick="togglePw('mot_de_passe',this)">👁</button>
+          </div>
+          <div class="pw-bars">
+            <div class="pw-bar" id="b1"></div>
+            <div class="pw-bar" id="b2"></div>
+            <div class="pw-bar" id="b3"></div>
+            <div class="pw-bar" id="b4"></div>
+            <span class="pw-lbl" id="pw-lbl">Force</span>
+          </div>
+          <span class="err-msg">Minimum 8 caractères.</span>
+        </div>
+        <div class="fg">
+          <label class="req">Confirmer mot de passe</label>
+          <div class="iw"><span class="ic">🔒</span>
+            <input type="password" id="confirmer" name="confirmer"
+              placeholder="Répéter le mot de passe"
+              autocomplete="new-password">
+            <button type="button" class="pw-eye" onclick="togglePw('confirmer',this)">👁</button>
+          </div>
+          <span class="err-msg">Les mots de passe ne correspondent pas.</span>
+        </div>
+      </div>
+
+      <!-- CGU -->
+      <label class="cgu">
+        <input type="checkbox" id="cgu">
+        <span>
+          J'accepte les
+          <a href="#" onclick="return false;">conditions générales d'utilisation</a>
+          et la
+          <a href="#" onclick="return false;">politique de confidentialité</a>
+          d'AgroNet.
+        </span>
+      </label>
+
+      <button type="submit" class="btn-main" id="btn-submit">
+        <div class="spinner"></div>
+        <span class="btn-lbl">Créer le compte</span>
+      </button>
+    </form>
+
+    <div class="auth-lnk">
+      Déjà inscrit ? <a href="connexion.php">Se connecter</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Afficher/masquer mot de passe ────────────────────────────
+function togglePw(id, btn) {
+  const i = document.getElementById(id);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  btn.textContent = i.type === 'password' ? '👁' : '🙈';
+}
+
+// ── Force mot de passe ────────────────────────────────────────
+function pwForce(pw) {
+  let s = 0;
+  if (pw.length >= 8)            s++;
+  if (/[A-Z]/.test(pw))          s++;
+  if (/[0-9]/.test(pw))          s++;
+  if (/[^A-Za-z0-9]/.test(pw))   s++;
+  const cols = ['','#D32F2F','#FF9800','#FF9800','#2D7A2D'];
+  const lbls = ['Force','Faible','Moyen','Bon','Fort ✓'];
+  ['b1','b2','b3','b4'].forEach((id, i) => {
+    document.getElementById(id).style.background = i < s ? cols[s] : 'var(--border)';
+  });
+  const l = document.getElementById('pw-lbl');
+  l.textContent = lbls[s];
+  l.style.color = s >= 3 ? 'var(--g1)' : s >= 2 ? '#FF9800' : '#D32F2F';
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function setErr(id)  { document.getElementById(id)?.closest('.fg').classList.add('err'); }
+function clrErrs()   { document.querySelectorAll('.fg.err').forEach(f => f.classList.remove('err')); }
+function showAl(type, msg) {
+  document.getElementById('al-err').classList.remove('show');
+  document.getElementById('al-ok').classList.remove('show');
+  const el  = document.getElementById('al-' + type);
+  const msg_el = document.getElementById('al-' + type + '-msg');
+  if (el) { el.classList.add('show'); if (msg_el) msg_el.textContent = msg; }
+}
+
+// ── Soumission formulaire ─────────────────────────────────────
+document.getElementById('form-signup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clrErrs();
+  document.getElementById('al-err').classList.remove('show');
+  document.getElementById('al-ok').classList.remove('show');
+
+  const nom    = document.getElementById('nom').value.trim();
+  const prenom = document.getElementById('prenom').value.trim();
+  const email  = document.getElementById('email').value.trim();
+  const pays   = document.getElementById('pays').value.trim();
+  const ville  = document.getElementById('ville').value.trim();
+  const acteur = document.getElementById('acteur').value;
+  const pw     = document.getElementById('mot_de_passe').value;
+  const conf   = document.getElementById('confirmer').value;
+  const cgu    = document.getElementById('cgu').checked;
+
+  // Validation frontend
+  let valid = true;
+  if (!nom || nom.length < 2)           { setErr('nom');    valid = false; }
+  if (!prenom)                           { setErr('prenom'); valid = false; }
+  if (!email || !/\S+@\S+\.\S+/.test(email)) { setErr('email');  valid = false; }
+  if (!pays)                             { setErr('pays');   valid = false; }
+  if (!ville)                            { setErr('ville');  valid = false; }
+  if (!acteur)                           { setErr('acteur'); valid = false; }
+  if (!pw || pw.length < 8)             { setErr('mot_de_passe'); valid = false; }
+  if (pw !== conf)                       { setErr('confirmer'); valid = false; }
+
+  if (!cgu) {
+    showAl('err', 'Vous devez accepter les conditions générales d\'utilisation.');
+    return;
+  }
+  if (!valid) {
+    showAl('err', 'Veuillez corriger les erreurs indiquées dans le formulaire.');
+    return;
+  }
+
+  // Envoi vers PHP
+  const btn = document.getElementById('btn-submit');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try {
+    const res = await fetch('inscription.php', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ nom, prenom, email, pays, ville, acteur, mot_de_passe: pw, confirmer: conf }),
+    });
+    const json = await res.json();
+
+    if (json.success) {
+      showAl('ok', json.message);
+      toast('✓ ' + json.message);
+      // Redirection vers connexion après 2s
+      setTimeout(() => { window.location.href = 'connexion.php?nouveau=1&prenom=' + encodeURIComponent(prenom); }, 2000);
+    } else {
+      // Erreurs champ par champ retournées par PHP
+      if (json.data?.errors) {
+        Object.keys(json.data.errors).forEach(key => setErr(key));
+      }
+      showAl('err', json.message || 'Une erreur est survenue.');
+    }
+  } catch (err) {
+    showAl('err', 'Erreur réseau. Vérifiez votre connexion et réessayez.');
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+});
+
+// ── Toast ─────────────────────────────────────────────────────
+function toast(msg, type = '') {
+  const w = document.getElementById('tw');
+  const t = document.createElement('div');
+  t.className = 't' + (type === 'er' ? ' er' : '');
+  t.innerHTML = '<span>🌿</span><span>' + msg + '</span>';
+  w.appendChild(t);
+  setTimeout(() => {
+    t.style.transition = 'all .3s';
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(60px)';
+    setTimeout(() => t.remove(), 300);
+  }, 3500);
+}
+
+// Enlever erreur au focus
+document.addEventListener('focusin', e => {
+  if (e.target.matches('input, select'))
+    e.target.closest('.fg')?.classList.remove('err');
+});
+</script>
+</body>
+</html>

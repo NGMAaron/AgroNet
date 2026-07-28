@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espace B2B </title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/fleur.png" type="image/x-icon">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<style>
+    
+/*==========================
+B2B FEED
+==========================*/
+
+.feed{
+
+display:flex;
+
+flex-direction:column;
+
+gap:25px;
+
+}
+
+
+.hero{
+
+    width:95%;
+
+    height:420px;
+
+    margin:35px auto;
+
+    border-radius:25px;
+
+    background-color: #39b54a;
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-content{
+
+    width:50%;
+
+    margin-left:170px;
+
+    color:white;
+
+}
+
+.hero-content h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    font-size:20px;
+
+    line-height:35px;
+
+    margin-bottom:35px;
+
+}
+
+.hero button{
+
+    width:220px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:white;
+
+    color:#0c8a43;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.hero button:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+.create-post{
+
+background:#fff;
+
+border-radius:20px;
+
+padding:20px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.post-header{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.post-header img{
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+}
+
+.post-header input{
+
+flex:1;
+
+height:50px;
+
+border:none;
+
+background:#f2f2f2;
+
+padding:15px;
+
+border-radius:30px;
+
+font-size:16px;
+
+}
+
+.post-actions{
+
+margin-top:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+}
+
+.post-actions button{
+
+padding:12px 20px;
+
+border:none;
+
+background:#f5f5f5;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.publish-btn{
+
+background:#0c8a43!important;
+
+color:white;
+
+}
+
+.post{
+
+background:#fff;
+
+border-radius:20px;
+
+padding:25px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.post-user{
+
+display:flex;
+
+gap:15px;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.post-user img{
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+}
+
+.post-text{
+
+margin:20px 0;
+
+line-height:30px;
+
+}
+
+.post-image{
+
+width:100%;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+}
+
+.post-footer{
+
+display:flex;
+
+justify-content:space-around;
+
+border-top:1px solid #eee;
+
+padding-top:15px;
+
+}
+
+.post-footer button{
+
+background:none;
+
+border:none;
+
+cursor:pointer;
+
+font-weight:bold;
+
+color:#555;
+
+transition:.3s;
+
+}
+
+.post-footer button:hover{
+
+color:#0c8a43;
+
+}
+
+
+.cat{
+
+    width:170px;
+
+    height:60px;
+
+    background:white;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.cat:hover{
+
+    background:#0c8a43;
+
+    color:white;
+
+    transform:translateY(-8px);
+
+}
+</style>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <img src="img/logo.png" alt="Logo AgroNet" style="width:156px;height:156px;">
+
+    </div>
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Rechercher un produit...">
+
+        <button>
+            <i class="fa fa-search"></i>
+        </button>
+
+    </div>
+
+    <div class="menu">
+
+        <a href="b2c.html" >B2C</a>
+
+        <a href="b2b.html" class="active">B2B</a>
+
+        <a href="profile.php">
+            <i class="fa fa-user"></i>
+        </a>
+
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Espace publicitaire </h1>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+<div class="cat">Transformateurs</div>
+
+<div class="cat">Producteurs</div>
+
+<div class="cat">Distributeurs</div>
+
+<div class="cat">Coopératives</div>
+
+<div class="cat">Exportateurs</div>
+
+<div class="cat">Importateurs</div>
+
+</section>
+
+<!-- PRODUITS -->
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h3>Navigation</h3>
+
+        <ul>
+
+            <li><a href="#"><i class="fa fa-house"></i> Tableau de bord </a></li>
+
+            <li><a href="#"><i class="fa fa-address-book"></i> Annuaire </a></li>
+
+            <li><a href="#"><i class="fa fa-envelope"></i> Messagerie </a></li>
+
+            <li><a href="#"><i class="fa fa-bullhorn"></i> Appel d'offres </a></li>
+
+            <li><a href="#"><i class="fa fa-gift"></i> Sponsoring </a></li>
+
+            <li><a href="#"><i class="fa fa-user"></i> profil</a></li>
+
+            <li><a href="#"><i class="fa fa-gear"></i> Paramètres</a></li>
+
+        </ul>
+
+    </aside>
+
+    <main>
+
+        <!-- Ici restera la grille des produits -->
+
+    </main>
+
+    <aside class="right-panel">
+
+        <div class="filter-box">
+
+            <h3>Filtres</h3>
+
+            <select>
+                <option>Acteurs</option>
+            </select>
+
+            <select>
+                <option>Ville</option>
+            </select>
+
+            <button>Filtrer</button>
+
+        </div>
+
+        <div class="top-sellers">
+
+            <h3>Top partenaires</h3>
+
+            <!-- Liste des vendeurs -->
+
+        </div>
+
+        <div class="publish">
+
+            <h2>Publier un appel d'offres </h2>
+
+            <p>Trouvez des partenaires et collaborateurs.</p>
+
+            <button>Publier</button>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 AgroNet
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

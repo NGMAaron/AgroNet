@@ -1,0 +1,97 @@
+# ============================================================
+#  AGRONET — CONFIGURATION APACHE
+#  Fichier : .htaccess (racine du projet)
+# ============================================================
+
+# ── Moteur de réécriture ─────────────────────────────────────
+Options -Indexes
+Options -MultiViews
+RewriteEngine On
+RewriteBase /agronet/
+
+# ── Forcer HTTPS en production ───────────────────────────────
+# (Décommenter en production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Interdire l'accès direct aux fichiers PHP sensibles ──────
+# (sauf les endpoints autorisés)
+<FilesMatch "^(auth_check|database|schema)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protéger le dossier config/ entièrement
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# ── Interdire l'accès aux fichiers sensibles ─────────────────
+<FilesMatch "\.(sql|env|log|md|sh|git|json|lock|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ── Headers de sécurité ───────────────────────────────────────
+<IfModule mod_headers.c>
+    # Empêcher le clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Empêcher le sniffing MIME
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Protection XSS
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Politique de référent
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # CORS pour les API
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+    # Supprimer la version de PHP (sécurité)
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# ── Compression GZIP ─────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE text/plain
+</IfModule>
+
+# ── Cache navigateur ─────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg            "access plus 1 month"
+    ExpiresByType image/png             "access plus 1 month"
+    ExpiresByType image/webp            "access plus 1 month"
+    ExpiresByType image/svg+xml         "access plus 1 month"
+    ExpiresByType text/html             "access plus 0 seconds"
+    ExpiresByType application/json      "access plus 0 seconds"
+</IfModule>
+
+# ── Encodage UTF-8 ────────────────────────────────────────────
+AddDefaultCharset UTF-8
+
+# ── Page d'erreur personnalisée ───────────────────────────────
+ErrorDocument 404 /agronet/404.html
+ErrorDocument 403 /agronet/403.html
+ErrorDocument 500 /agronet/500.html
+
+# ── Redirections SPA ─────────────────────────────────────────
+# Redirige les routes inconnues vers index.html
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/agronet/auth/.*\.php$
+    RewriteRule ^ index.html [QSA,L]
+</IfModule>

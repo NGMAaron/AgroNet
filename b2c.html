@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Espace B2C </title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/fleur.png" type="image/x-icon">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <img src="img/logo.png" alt="Logo AgroNet" style="width:156px;height:156px;">
+
+    </div>
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Rechercher un produit...">
+
+        <button>
+            <i class="fa fa-search"></i>
+        </button>
+
+    </div>
+
+    <div class="menu">
+
+        <a href="b2c.html" class="active">B2C</a>
+
+        <a href="b2b.html">B2B</a>
+
+        <a href="profile.php">
+            <i class="fa fa-user"></i>
+        </a>
+
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Espace publicitaire </h1>
+
+</section>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+<div class="cat"> Légumes</div>
+
+<div class="cat"> Fruits</div>
+
+<div class="cat"> Céréales</div>
+
+<div class="cat"> Viandes et charcuterie</div>
+
+<div class="cat"> Produits laitiers</div>
+
+<div class="cat"> Boissons </div>
+
+</section>
+
+<!-- PRODUITS -->
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h3>Navigation</h3>
+
+        <ul>
+
+            <li><a href="tbb2c.html"><i class="fa fa-house"></i> Tableau de bord </a></li>
+
+            <li><a href="b2c.html"><i class="fa fa-store"></i> Marché </a></li>
+
+            <li><a href="#"><i class="fa fa-shopping-cart"></i> Commandes </a></li>
+
+            <li><a href="#"><i class="fa fa-wallet"></i> Portefeuille </a></li>
+
+            <li><a href="#"><i class="fa fa-envelope"></i> Messages </a></li>
+
+            <li><a href="#"><i class="fa fa-user"></i> Profil </a></li>
+
+            <li><a href="#"><i class="fa fa-gear"></i> Paramètres</a></li>
+
+        </ul>
+
+    </aside>
+
+    <main>
+
+        <!-- Ici restera la grille des produits -->
+
+    </main>
+
+    <aside class="right-panel">
+
+        <div class="filter-box">
+
+            <h3>Filtres</h3>
+
+            <select>
+                <option>Catégorie</option>
+            </select>
+        
+
+            <select>
+                <option>Région</option>
+            </select>
+
+            <select>
+                <option>Prix</option>
+            </select>
+
+            <button>Filtrer</button>
+
+        </div>
+
+        <div class="top-sellers">
+
+            <h3>Top vendeurs</h3>
+
+            <!-- Liste des vendeurs -->
+
+        </div>
+
+        <div class="publish">
+
+            <h2>Publier un produit</h2>
+
+            <p>Vendez vos produits agricoles en quelques clics.</p>
+
+            <button>Publier</button>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 AgroNet
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
+
+<style>
+    /* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f5;
+    color:#222;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+
+    width:100%;
+    height:80px;
+
+    background:#ffffff;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+}
+
+.logo h2{
+
+    color:#0c8a43;
+
+    font-size:33px;
+
+    font-weight:bold;
+
+}
+
+.search-box{
+
+    width:45%;
+
+    display:flex;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    height:48px;
+
+    border:none;
+
+    background:#ececec;
+
+    padding-left:20px;
+
+    border-radius:30px 0 0 30px;
+
+    font-size:16px;
+
+    outline:none;
+
+}
+
+.search-box button{
+
+    width:60px;
+
+    border:none;
+
+    background:#0c8a43;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:0 30px 30px 0;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.search-box button:hover{
+
+    background:#087136;
+
+}
+
+.menu{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:#222;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.menu a:hover{
+
+    color:#0c8a43;
+
+}
+
+.active{
+
+    background:#0c8a43;
+
+    color:white!important;
+
+    padding:10px 20px;
+
+    border-radius:25px;
+
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+
+    width:95%;
+
+    height:420px;
+
+    margin:35px auto;
+
+    border-radius:25px;
+
+    background-color: #39b54a;
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-content{
+
+    width:50%;
+
+    margin-left:170px;
+
+    color:white;
+
+}
+
+.hero-content h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    font-size:20px;
+
+    line-height:35px;
+
+    margin-bottom:35px;
+
+}
+
+.hero button{
+
+    width:220px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:white;
+
+    color:#0c8a43;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.hero button:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* ===========================
+   CATEGORIES
+=========================== */
+
+.categories{
+
+    width:95%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+    
+
+}
+
+.cat{
+
+    width:170px;
+
+    height:60px;
+
+    background:white;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.cat:hover{
+
+    background:#0c8a43;
+
+    color:white;
+
+    transform:translateY(-8px);
+
+}
+/* ===========================
+   SECTION PRODUITS
+=========================== */
+
+.products{
+
+    width:95%;
+
+    margin:50px auto;
+
+}
+
+.products h2{
+
+    font-size:32px;
+
+    margin-bottom:30px;
+
+    color:#222;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+/* ===========================
+   CARTE PRODUIT
+=========================== */
+
+.card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+}
+
+/* Badge */
+
+.badge{
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+    background:#0c8a43;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+/* Favoris */
+
+.favorite{
+
+    position:absolute;
+
+    top:15px;
+
+    right:15px;
+
+    width:40px;
+
+    height:40px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+}
+
+.favorite:hover{
+
+    color:red;
+
+}
+
+/* Corps */
+
+.card h3{
+
+    padding:18px;
+
+    font-size:24px;
+
+}
+
+.price{
+
+    color:#0c8a43;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    padding:0 18px;
+
+}
+
+.location{
+
+    padding:10px 18px;
+
+    color:#666;
+
+}
+
+/* Informations vendeur */
+
+.seller{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:15px 18px;
+
+}
+
+.seller img{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+}
+
+.seller span{
+
+    font-weight:bold;
+
+}
+
+/* Boutons */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:20px;
+
+}
+
+.btn{
+
+    text-decoration:none;
+
+    padding:12px 20px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.contact{
+
+    background:#0c8a43;
+
+    color:white;
+
+}
+
+.contact:hover{
+
+    background:#087136;
+
+}
+
+.details{
+
+    border:2px solid #0c8a43;
+
+    color:#0c8a43;
+
+}
+
+.details:hover{
+
+    background:#0c8a43;
+
+    color:white;
+
+}
+
+/* Bouton Voir plus */
+
+.more{
+
+    width:100%;
+
+    text-align:center;
+
+    margin-top:50px;
+
+}
+
+.more button{
+
+    width:250px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#0c8a43;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.more button:hover{
+
+    transform:scale(1.05);
+
+    background:#087136;
+
+}
+/* ===========================
+   LAYOUT PRINCIPAL
+=========================== */
+
+.container{
+
+    width:95%;
+    margin:40px auto;
+
+    display:grid;
+
+    grid-template-columns:250px 1fr 300px;
+
+    gap:30px;
+
+}
+
+/* ===========================
+   SIDEBAR GAUCHE
+=========================== */
+
+.sidebar{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    height:fit-content;
+
+}
+
+.sidebar h3{
+
+    color:#0c8a43;
+
+    margin-bottom:20px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar ul li{
+
+    margin-bottom:15px;
+
+}
+
+.sidebar ul li a{
+
+    display:block;
+
+    text-decoration:none;
+
+    color:#444;
+
+    padding:12px 15px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+    font-weight:bold;
+
+}
+
+.sidebar ul li a:hover{
+
+    background:#0c8a43;
+
+    color:white;
+
+}
+
+/* ===========================
+   COLONNE DROITE
+=========================== */
+
+.right-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+/* FILTRES */
+
+.filter-box{
+
+    background:#fff;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.filter-box h3{
+
+    margin-bottom:15px;
+
+    color:#0c8a43;
+
+}
+
+.filter-box select{
+
+    width:100%;
+
+    height:45px;
+
+    margin-bottom:15px;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    padding-left:10px;
+
+}
+
+.filter-box button{
+
+    width:100%;
+
+    height:45px;
+
+    border:none;
+
+    background:#0c8a43;
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+/* ===========================
+   TOP VENDEURS
+=========================== */
+
+.top-sellers{
+
+    background:#fff;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.top-sellers h3{
+
+    margin-bottom:20px;
+
+    color:#0c8a43;
+
+}
+
+.seller-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+}
+
+.seller-item img{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+}
+
+.seller-item h4{
+
+    font-size:16px;
+
+}
+
+.seller-item span{
+
+    color:#888;
+
+    font-size:14px;
+
+}
+
+/* ===========================
+   PUBLIER UN PRODUIT
+=========================== */
+
+.publish{
+
+    background:linear-gradient(135deg,#0c8a43,#39b54a);
+
+    color:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+}
+
+.publish h2{
+
+    margin-bottom:15px;
+
+}
+
+.publish p{
+
+    margin-bottom:20px;
+
+}
+
+.publish button{
+
+    width:100%;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:white;
+
+    color:#0c8a43;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+</style>
